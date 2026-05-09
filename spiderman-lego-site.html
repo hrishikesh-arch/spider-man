@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>LEGO Spider-Man Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC1F1F;
+  --dkred:#8B0000;
+  --blue:#1A3A8F;
+  --dkblue:#0D1F5C;
+  --yellow:#FFD700;
+  --black:#0A0A0F;
+  --white:#F5F0E8;
+  --lego-stud:#FFB800;
+  --paper:#FFF8E1;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  font-family:'Nunito',sans-serif;
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CUSTOM CURSOR */
+#cursor{
+  position:fixed;width:20px;height:20px;
+  border-radius:50%;background:var(--yellow);
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .1s,width .2s,height .2s,background .2s;
+  mix-blend-mode:difference;
+}
+#cursor.big{width:48px;height:48px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;
+  background:rgba(10,10,15,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:2px solid rgba(255,215,0,0.15);
+}
+.nav-logo{
+  font-family:'Bangers',cursive;
+  font-size:28px;letter-spacing:3px;
+  color:var(--yellow);
+  text-shadow:2px 2px 0 var(--red);
+}
+.nav-links{display:flex;gap:8px;}
+.nav-btn{
+  background:none;border:2px solid transparent;
+  color:var(--white);font-family:'Nunito',sans-serif;
+  font-weight:700;font-size:13px;letter-spacing:1px;
+  padding:8px 18px;border-radius:4px;
+  cursor:none;transition:all .2s;text-transform:uppercase;
+}
+.nav-btn:hover,.nav-btn.active{
+  border-color:var(--yellow);color:var(--yellow);
+  background:rgba(255,215,0,0.08);
+}
+
+/* PAGES */
+.page{
+  display:none;min-height:100vh;
+  padding-top:72px;position:relative;
+  overflow:hidden;
+}
+.page.active{display:block;}
+
+/* =================== PAGE 1: HERO =================== */
+#page-home{
+  background:radial-gradient(ellipse at 60% 40%,#1a0a0a 0%,var(--black) 70%);
+  display:none;
+}
+#page-home.active{display:flex;flex-direction:column;}
+
+#canvas-wrap{
+  position:absolute;right:0;top:0;bottom:0;width:55%;
+  z-index:1;
+}
+#three-canvas{width:100%;height:100%;display:block;}
+
+.hero-content{
+  position:relative;z-index:2;
+  padding:80px 60px;max-width:520px;
+  display:flex;flex-direction:column;gap:24px;
+  margin-top:40px;
+}
+.hero-eyebrow{
+  font-size:12px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--yellow);opacity:0.8;
+}
+.hero-title{
+  font-family:'Bangers',cursive;
+  font-size:96px;line-height:0.9;
+  color:var(--white);letter-spacing:2px;
+}
+.hero-title span{color:var(--red);}
+.hero-subtitle{
+  font-size:16px;line-height:1.7;color:rgba(255,255,255,0.65);
+  max-width:380px;
+}
+.hero-cta{
+  display:flex;gap:16px;align-items:center;margin-top:8px;
+}
+.btn-primary{
+  background:var(--red);border:none;
+  color:white;font-family:'Bangers',cursive;
+  font-size:18px;letter-spacing:2px;
+  padding:14px 36px;border-radius:4px;
+  cursor:none;transition:all .2s;
+  box-shadow:4px 4px 0 var(--dkred);
+}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--dkred);}
+.btn-secondary{
+  background:none;border:2px solid rgba(255,255,255,0.3);
+  color:white;font-family:'Bangers',cursive;
+  font-size:18px;letter-spacing:2px;
+  padding:12px 28px;border-radius:4px;
+  cursor:none;transition:all .2s;
+}
+.btn-secondary:hover{border-color:var(--yellow);color:var(--yellow);}
+
+/* Floating stud decorations */
+.studs{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;}
+.stud{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(255,215,0,0.3),rgba(255,180,0,0.05));
+  border:1px solid rgba(255,215,0,0.1);
+  animation:floatStud linear infinite;
+}
+
+@keyframes floatStud{
+  0%{transform:translateY(0) rotate(0deg);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:0.5;}
+  100%{transform:translateY(-100vh) rotate(360deg);opacity:0;}
+}
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;bottom:32px;left:60px;
+  display:flex;align-items:center;gap:12px;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);z-index:2;
+}
+.scroll-line{width:60px;height:1px;background:rgba(255,255,255,0.2);}
+
+/* =================== PAGE 2: ORIGIN =================== */
+#page-origin{
+  background:linear-gradient(135deg,#0D1F5C 0%,#0A0A0F 50%,#1a0505 100%);
+}
+.origin-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 72px);
+}
+.origin-left{
+  padding:80px 60px;
+  display:flex;flex-direction:column;gap:32px;
+  justify-content:center;
+}
+.section-label{
+  font-size:11px;letter-spacing:6px;text-transform:uppercase;
+  color:var(--yellow);display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';width:40px;height:2px;background:var(--yellow);}
+.section-title{
+  font-family:'Bangers',cursive;font-size:72px;
+  line-height:1;letter-spacing:2px;
+}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.tl-year{
+  font-family:'Bangers',cursive;font-size:22px;
+  color:var(--yellow);min-width:60px;
+}
+.tl-content h4{font-size:15px;font-weight:900;margin-bottom:4px;}
+.tl-content p{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;}
+
+.origin-right{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.origin-canvas-wrap{width:100%;height:100%;position:absolute;}
+
+/* comic panels on right */
+.comic-stack{
+  display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:8px;padding:40px;
+  height:100%;
+}
+.comic-cell{
+  border:3px solid rgba(255,255,255,0.15);
+  border-radius:4px;overflow:hidden;
+  background:rgba(255,255,255,0.03);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:24px;
+  position:relative;
+  transition:transform .3s,border-color .3s;
+}
+.comic-cell:hover{transform:scale(1.03);border-color:var(--yellow);}
+.comic-cell .cell-icon{font-size:48px;margin-bottom:12px;}
+.comic-cell h3{font-family:'Bangers',cursive;font-size:22px;letter-spacing:1px;text-align:center;}
+.comic-cell p{font-size:12px;color:rgba(255,255,255,0.5);text-align:center;margin-top:6px;line-height:1.5;}
+.comic-cell .num{
+  position:absolute;top:10px;left:10px;
+  font-family:'Bangers',cursive;font-size:32px;
+  color:rgba(255,255,255,0.07);
+}
+.comic-cell.red{background:rgba(204,31,31,0.12);border-color:rgba(204,31,31,0.3);}
+.comic-cell.blue{background:rgba(26,58,143,0.2);border-color:rgba(26,58,143,0.3);}
+
+/* =================== PAGE 3: POWERS =================== */
+#page-powers{
+  background:var(--black);
+}
+.powers-hero{
+  text-align:center;padding:60px 40px 40px;
+}
+.powers-hero .section-label{justify-content:center;}
+.powers-hero .section-label::before{display:none;}
+.powers-title{
+  font-family:'Bangers',cursive;font-size:80px;
+  letter-spacing:3px;margin-top:16px;
+}
+.powers-title span{
+  -webkit-text-stroke:2px var(--red);
+  color:transparent;
+}
+
+.powers-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin:0;
+}
+.power-card{
+  padding:48px 32px;
+  position:relative;overflow:hidden;
+  cursor:none;transition:all .3s;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.power-card::before{
+  content:'';position:absolute;inset:0;
+  opacity:0;transition:opacity .3s;
+}
+.power-card:hover::before{opacity:1;}
+.power-card:hover{transform:translateY(-4px);}
+
+.pc-spider::before{background:radial-gradient(circle at 50% 50%,rgba(204,31,31,0.15),transparent);}
+.pc-web::before{background:radial-gradient(circle at 50% 50%,rgba(26,58,143,0.2),transparent);}
+.pc-sense::before{background:radial-gradient(circle at 50% 50%,rgba(255,215,0,0.1),transparent);}
+.pc-strength::before{background:radial-gradient(circle at 50% 50%,rgba(204,31,31,0.12),transparent);}
+.pc-agility::before{background:radial-gradient(circle at 50% 50%,rgba(26,58,143,0.15),transparent);}
+.pc-mind::before{background:radial-gradient(circle at 50% 50%,rgba(100,200,100,0.1),transparent);}
+
+.power-icon{font-size:56px;margin-bottom:20px;display:block;}
+.power-name{
+  font-family:'Bangers',cursive;font-size:28px;
+  letter-spacing:1px;margin-bottom:10px;
+}
+.power-desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.7;}
+.power-bar{
+  margin-top:20px;height:4px;
+  background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;
+}
+.power-fill{
+  height:100%;border-radius:2px;
+  background:var(--red);
+  transition:width 1s ease;
+}
+
+/* =================== PAGE 4: VILLAINS =================== */
+#page-villains{
+  background:linear-gradient(180deg,#0A0A0F 0%,#150505 100%);
+}
+.villains-header{
+  padding:60px 60px 0;text-align:center;
+}
+.villains-title{
+  font-family:'Bangers',cursive;font-size:80px;
+  letter-spacing:3px;color:var(--red);
+  text-shadow:0 0 60px rgba(204,31,31,0.4);
+}
+.villains-sub{
+  font-size:14px;color:rgba(255,255,255,0.4);
+  letter-spacing:3px;text-transform:uppercase;
+  margin-top:8px;
+}
+
+.villain-showcase{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:0;margin-top:48px;
+}
+.v-card{
+  padding:40px 24px;
+  border:1px solid rgba(255,255,255,0.06);
+  text-align:center;cursor:none;
+  position:relative;overflow:hidden;
+  transition:all .4s;
+}
+.v-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:3px;
+  transform:scaleX(0);transition:transform .3s;
+}
+.v-card:hover{background:rgba(255,255,255,0.03);transform:translateY(-8px);}
+.v-card:hover::after{transform:scaleX(1);}
+
+.v-card.gc::after{background:#6B2FAE;}
+.v-card.doc::after{background:#B44;}
+.v-card.ven::after{background:#2B2B3B;}
+.v-card.ele::after{background:#1a7a1a;}
+.v-card.kra::after{background:#8B6914;}
+
+.v-emoji{font-size:64px;display:block;margin-bottom:16px;
+  transition:transform .3s;}
+.v-card:hover .v-emoji{transform:scale(1.2) rotate(-5deg);}
+.v-villain-name{
+  font-family:'Bangers',cursive;font-size:20px;
+  letter-spacing:1px;margin-bottom:6px;
+}
+.v-real-name{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;text-transform:uppercase;}
+.v-issue{
+  margin-top:16px;font-size:11px;
+  color:rgba(255,255,255,0.25);letter-spacing:1px;
+}
+.threat-badge{
+  display:inline-block;margin-top:12px;
+  padding:4px 12px;border-radius:2px;
+  font-size:10px;letter-spacing:2px;font-weight:700;
+  text-transform:uppercase;
+}
+.threat-max{background:rgba(204,31,31,0.2);color:#ff6b6b;}
+.threat-high{background:rgba(255,165,0,0.15);color:#FFB347;}
+.threat-mid{background:rgba(100,100,255,0.15);color:#9999ff;}
+
+/* LEGO mini display at bottom */
+.villain-lego-row{
+  display:flex;justify-content:center;gap:40px;
+  padding:48px;
+}
+.mini-lego{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  cursor:none;transition:transform .2s;
+}
+.mini-lego:hover{transform:scale(1.1) rotate(-3deg);}
+.mini-lego svg{filter:drop-shadow(0 8px 16px rgba(0,0,0,0.5));}
+.mini-label{font-family:'Bangers',cursive;font-size:14px;color:rgba(255,255,255,0.4);letter-spacing:2px;}
+
+/* =================== PAGE 5: MULTIVERSE =================== */
+#page-multiverse{
+  background:radial-gradient(ellipse at center,#0D0D2B 0%,var(--black) 70%);
+}
+.multi-header{
+  text-align:center;padding:60px 40px 40px;
+}
+.multi-title{
+  font-family:'Bangers',cursive;font-size:80px;
+  letter-spacing:3px;
+  background:linear-gradient(90deg,var(--red),var(--blue),var(--yellow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.multi-desc{
+  max-width:600px;margin:16px auto 0;
+  color:rgba(255,255,255,0.5);font-size:15px;line-height:1.7;
+}
+
+.verse-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:24px;padding:0 60px 60px;
+  max-width:1100px;margin:0 auto;
+}
+.verse-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;padding:36px;
+  cursor:none;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.verse-card::before{
+  content:'';position:absolute;
+  top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(from 0deg,transparent,rgba(255,215,0,0.05),transparent);
+  opacity:0;transition:opacity .4s;
+  animation:spinGlow 4s linear infinite;
+}
+.verse-card:hover::before{opacity:1;}
+.verse-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,215,0,0.2);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+@keyframes spinGlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.verse-tag{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:12px;opacity:0.7;
+}
+.verse-name{
+  font-family:'Bangers',cursive;font-size:36px;
+  letter-spacing:1px;margin-bottom:8px;
+}
+.verse-hero{font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:16px;letter-spacing:1px;}
+.verse-desc{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.7;}
+.verse-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:20px;padding:8px 16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:4px;font-size:12px;
+  color:rgba(255,255,255,0.5);letter-spacing:1px;
+}
+
+/* footer strip */
+.site-footer{
+  background:rgba(0,0,0,0.6);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:24px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-logo{font-family:'Bangers',cursive;font-size:20px;color:var(--yellow);letter-spacing:3px;}
+.footer-text{font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:1px;}
+
+/* WEB THREADS overlay */
+.web-overlay{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  pointer-events:none;z-index:500;
+  opacity:0.04;
+}
+
+/* LEGO studs background pattern */
+.lego-pattern{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,215,0,0.06) 2px,transparent 2px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+
+/* Page transition */
+.page{animation:pageIn .4s ease both;}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* LEGO mini figure SVG inline styles */
+.lego-mini{display:inline-block;}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- Web overlay SVG -->
+<svg class="web-overlay" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g stroke="white" stroke-width="0.5" fill="none">
+    <line x1="1100" y1="0" x2="0" y2="700"/>
+    <line x1="1100" y1="0" x2="200" y2="800"/>
+    <line x1="1100" y1="0" x2="500" y2="800"/>
+    <line x1="1100" y1="0" x2="800" y2="700"/>
+    <line x1="1100" y1="0" x2="1200" y2="400"/>
+    <path d="M1100,0 Q700,200 200,500"/>
+    <path d="M1100,0 Q600,300 0,400"/>
+    <path d="M1100,0 Q800,100 700,350"/>
+  </g>
+</svg>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🕷 SPIDEY LEGO</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home',this)">Home</button>
+    <button class="nav-btn" onclick="showPage('origin',this)">Origin</button>
+    <button class="nav-btn" onclick="showPage('powers',this)">Powers</button>
+    <button class="nav-btn" onclick="showPage('villains',this)">Villains</button>
+    <button class="nav-btn" onclick="showPage('multiverse',this)">Multiverse</button>
+  </div>
+</nav>
+
+<!-- ====== PAGE 1: HOME ====== -->
+<div id="page-home" class="page active">
+  <div class="lego-pattern"></div>
+  <div class="studs" id="studs-container"></div>
+  <div id="canvas-wrap">
+    <canvas id="three-canvas"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Amazing · Spectacular · Superior</div>
+    <div class="hero-title">SPIDER<span>-</span><br>MAN</div>
+    <div class="hero-subtitle">Your friendly neighbourhood hero — now in glorious LEGO form. Swing through five pages of web-slinging action.</div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('origin',document.querySelectorAll('.nav-btn')[1])">Explore Universe</button>
+      <button class="btn-secondary" onclick="showPage('powers',document.querySelectorAll('.nav-btn')[2])">See Powers</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</div>
+
+<!-- ====== PAGE 2: ORIGIN ====== -->
+<div id="page-origin" class="page">
+  <div class="lego-pattern"></div>
+  <div class="origin-grid">
+    <div class="origin-left">
+      <div class="section-label">The Beginning</div>
+      <div class="section-title">From Nerd<br>to Hero</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1962</div>
+          <div class="tl-content">
+            <h4>Amazing Fantasy #15</h4>
+            <p>Peter Parker — bookworm, orphan, genius — gets bitten by a radioactive spider on a school field trip.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1962</div>
+          <div class="tl-content">
+            <h4>Uncle Ben's Death</h4>
+            <p>Tragedy strikes. A burglar Peter could have stopped kills his Uncle Ben. "With great power..."</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1963</div>
+          <div class="tl-content">
+            <h4>Daily Bugle debut</h4>
+            <p>Peter sells photos of himself to J. Jonah Jameson — funding his adventures and earning an enemy.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1966</div>
+          <div class="tl-content">
+            <h4>"If This Be My Destiny"</h4>
+            <p>The iconic machinery-lifting moment — Spider-Man at his most determined, most human.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1973</div>
+          <div class="tl-content">
+            <h4>The Night Gwen Stacy Died</h4>
+            <p>The story that ended the Silver Age. Spider-Man's darkest hour — and most defining.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="comic-stack">
+      <div class="comic-cell red">
+        <span class="num">01</span>
+        <div class="cell-icon">🕷️</div>
+        <h3>The Bite</h3>
+        <p>A radioactive spider. A science exhibit. One moment changes everything.</p>
+      </div>
+      <div class="comic-cell blue">
+        <span class="num">02</span>
+        <div class="cell-icon">💔</div>
+        <h3>The Loss</h3>
+        <p>Uncle Ben. The lesson that responsibility cannot be chosen selectively.</p>
+      </div>
+      <div class="comic-cell blue">
+        <span class="num">03</span>
+        <div class="cell-icon">📸</div>
+        <h3>The Hustle</h3>
+        <p>Selling photos of himself to pay rent. The original side hustle.</p>
+      </div>
+      <div class="comic-cell red">
+        <span class="num">04</span>
+        <div class="cell-icon">🏙️</div>
+        <h3>New York</h3>
+        <p>Queens born, Manhattan swinging. The city is his web.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 3: POWERS ====== -->
+<div id="page-powers" class="page">
+  <div class="lego-pattern"></div>
+  <div class="powers-hero">
+    <div class="section-label">What makes him special</div>
+    <div class="powers-title">AMAZING <span>ABILITIES</span></div>
+  </div>
+  <div class="powers-grid">
+    <div class="power-card pc-spider">
+      <div class="power-icon">🕷️</div>
+      <div class="power-name">Wall-Crawling</div>
+      <div class="power-desc">Microscopic hairs called setae on his fingertips and toes let him cling to any surface — glass, concrete, even the frictionless.</div>
+      <div class="power-bar"><div class="power-fill" style="width:95%"></div></div>
+    </div>
+    <div class="power-card pc-web">
+      <div class="power-icon">🕸️</div>
+      <div class="power-name">Web-Shooters</div>
+      <div class="power-desc">Peter's own invention — wrist-mounted mechanical devices firing a proprietary web fluid at 90 feet per second. Pure genius.</div>
+      <div class="power-bar"><div class="power-fill" style="width:88%;background:var(--blue)"></div></div>
+    </div>
+    <div class="power-card pc-sense">
+      <div class="power-icon">⚡</div>
+      <div class="power-name">Spider-Sense</div>
+      <div class="power-desc">A precognitive awareness of danger. The tingling in his skull that warns him milliseconds before any threat strikes.</div>
+      <div class="power-bar"><div class="power-fill" style="width:92%;background:var(--yellow)"></div></div>
+    </div>
+    <div class="power-card pc-strength">
+      <div class="power-icon">💪</div>
+      <div class="power-name">Super Strength</div>
+      <div class="power-desc">Can lift approximately 10 tons. Has held up a collapsing building. Has cracked reinforced steel barehanded.</div>
+      <div class="power-bar"><div class="power-fill" style="width:85%"></div></div>
+    </div>
+    <div class="power-card pc-agility">
+      <div class="power-icon">🤸</div>
+      <div class="power-name">Peak Agility</div>
+      <div class="power-desc">Reflexes 15x faster than a normal human. Can dodge bullets — and does, frequently, while making quips.</div>
+      <div class="power-bar"><div class="power-fill" style="width:98%;background:var(--blue)"></div></div>
+    </div>
+    <div class="power-card pc-mind">
+      <div class="power-icon">🧠</div>
+      <div class="power-name">Genius Intellect</div>
+      <div class="power-desc">PhD-level expertise in biochemistry, engineering, physics. Built his own web fluid as a teenager. Tony Stark noticed.</div>
+      <div class="power-bar"><div class="power-fill" style="width:96%;background:#4CAF50"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE 4: VILLAINS ====== -->
+<div id="page-villains" class="page">
+  <div class="lego-pattern"></div>
+  <div class="villains-header">
+    <div class="section-label" style="justify-content:center;"><span style="width:40px;height:2px;background:var(--red);display:inline-block;"></span>&nbsp; Rogues Gallery &nbsp;<span style="width:40px;height:2px;background:var(--red);display:inline-block;"></span></div>
+    <div class="villains-title">THE SINISTER SIX</div>
+    <div class="villains-sub">& Other Nightmares</div>
+  </div>
+
+  <div class="villain-showcase">
+    <div class="v-card gc">
+      <div class="v-emoji">🎃</div>
+      <div class="v-villain-name">Green Goblin</div>
+      <div class="v-real-name">Norman Osborn</div>
+      <div class="v-issue">ASM #14 · 1964</div>
+      <div class="threat-badge threat-max">Max Threat</div>
+    </div>
+    <div class="v-card doc">
+      <div class="v-emoji">🐙</div>
+      <div class="v-villain-name">Doctor Octopus</div>
+      <div class="v-real-name">Otto Octavius</div>
+      <div class="v-issue">ASM #3 · 1963</div>
+      <div class="threat-badge threat-max">Max Threat</div>
+    </div>
+    <div class="v-card ven">
+      <div class="v-emoji">🕷</div>
+      <div class="v-villain-name">Venom</div>
+      <div class="v-real-name">Eddie Brock</div>
+      <div class="v-issue">ASM #300 · 1988</div>
+      <div class="threat-badge threat-high">High Threat</div>
+    </div>
+    <div class="v-card ele">
+      <div class="v-emoji">⚡</div>
+      <div class="v-villain-name">Electro</div>
+      <div class="v-real-name">Maxwell Dillon</div>
+      <div class="v-issue">ASM #9 · 1964</div>
+      <div class="threat-badge threat-mid">Mid Threat</div>
+    </div>
+    <div class="v-card kra">
+      <div class="v-emoji">🦁</div>
+      <div class="v-villain-name">Kraven</div>
+      <div class="v-real-name">Sergei Kravinoff</div>
+      <div class="v-issue">ASM #15 · 1964</div>
+      <div class="threat-badge threat-high">High Threat</div>
+    </div>
+  </div>
+
+  <!-- Inline LEGO mini figures row -->
+  <div class="villain-lego-row">
+    <div class="mini-lego">
+      <svg width="60" height="90" viewBox="0 0 60 90" aria-label="LEGO Green Goblin">
+        <!-- head -->
+        <rect x="18" y="8" width="24" height="22" rx="4" fill="#3D8B3D"/>
+        <!-- eyes -->
+        <ellipse cx="24" cy="16" rx="4" ry="5" fill="#FFD700"/>
+        <ellipse cx="36" cy="16" rx="4" ry="5" fill="#FFD700"/>
+        <ellipse cx="24" cy="16" rx="2" ry="3" fill="#111"/>
+        <ellipse cx="36" cy="16" rx="2" ry="3" fill="#111"/>
+        <!-- smile -->
+        <path d="M22 24 Q30 30 38 24" stroke="#111" stroke-width="2" fill="none"/>
+        <!-- hat -->
+        <rect x="14" y="4" width="32" height="8" rx="2" fill="#2D6B2D"/>
+        <rect x="20" y="0" width="20" height="8" rx="2" fill="#2D6B2D"/>
+        <!-- body -->
+        <rect x="16" y="32" width="28" height="28" rx="3" fill="#6B2FAE"/>
+        <!-- arms -->
+        <rect x="6" y="33" width="10" height="20" rx="3" fill="#3D8B3D"/>
+        <rect x="44" y="33" width="10" height="20" rx="3" fill="#3D8B3D"/>
+        <!-- legs -->
+        <rect x="16" y="60" width="12" height="22" rx="3" fill="#6B2FAE"/>
+        <rect x="32" y="60" width="12" height="22" rx="3" fill="#6B2FAE"/>
+        <!-- feet -->
+        <rect x="14" y="79" width="14" height="8" rx="3" fill="#222"/>
+        <rect x="32" y="79" width="14" height="8" rx="3" fill="#222"/>
+        <!-- stud on head -->
+        <circle cx="30" cy="8" r="4" fill="#3a9a3a"/>
+      </svg>
+      <div class="mini-label">Goblin</div>
+    </div>
+    <div class="mini-lego">
+      <svg width="60" height="90" viewBox="0 0 60 90" aria-label="LEGO Doctor Octopus">
+        <rect x="18" y="8" width="24" height="22" rx="4" fill="#F5E0C0"/>
+        <ellipse cx="24" cy="16" rx="4" ry="4" fill="#222"/>
+        <ellipse cx="36" cy="16" rx="4" ry="4" fill="#222"/>
+        <ellipse cx="24" cy="16" rx="2.5" ry="2.5" fill="#888"/>
+        <ellipse cx="36" cy="16" rx="2.5" ry="2.5" fill="#888"/>
+        <rect x="18" y="4" width="24" height="8" rx="2" fill="#2a2a2a"/>
+        <rect x="16" y="32" width="28" height="28" rx="3" fill="#CC1F1F"/>
+        <rect x="6" y="33" width="10" height="20" rx="3" fill="#F5E0C0"/>
+        <rect x="44" y="33" width="10" height="20" rx="3" fill="#F5E0C0"/>
+        <!-- tentacles -->
+        <path d="M8 48 Q0 55 8 62" stroke="#888" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M8 52 Q-4 60 4 70" stroke="#888" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M52 48 Q60 55 52 62" stroke="#888" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M52 52 Q64 60 56 70" stroke="#888" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="16" y="60" width="12" height="22" rx="3" fill="#333"/>
+        <rect x="32" y="60" width="12" height="22" rx="3" fill="#333"/>
+        <rect x="14" y="79" width="14" height="8" rx="3" fill="#111"/>
+        <rect x="32" y="79" width="14" height="8" rx="3" fill="#111"/>
+        <circle cx="30" cy="8" r="4" fill="#ddd"/>
+      </svg>
+      <div class="mini-label">Doc Ock</div>
+    </div>
+    <div class="mini-lego">
+      <svg width="60" height="90" viewBox="0 0 60 90" aria-label="LEGO Venom">
+        <rect x="18" y="8" width="24" height="22" rx="4" fill="#1a1a2e"/>
+        <ellipse cx="24" cy="15" rx="6" ry="7" fill="white"/>
+        <ellipse cx="36" cy="15" rx="6" ry="7" fill="white"/>
+        <ellipse cx="24" cy="15" rx="4" ry="5" fill="#1a1a2e"/>
+        <ellipse cx="36" cy="15" rx="4" ry="5" fill="#1a1a2e"/>
+        <!-- tongue -->
+        <path d="M22 26 Q26 34 24 38 Q28 34 32 38 Q30 34 38 26" fill="#CC1F1F"/>
+        <!-- teeth -->
+        <rect x="23" y="25" width="4" height="5" rx="1" fill="white"/>
+        <rect x="29" y="25" width="4" height="5" rx="1" fill="white"/>
+        <rect x="16" y="32" width="28" height="28" rx="3" fill="#1a1a2e"/>
+        <!-- spider symbol -->
+        <ellipse cx="30" cy="44" rx="6" ry="4" fill="#eee"/>
+        <ellipse cx="30" cy="50" rx="5" ry="6" fill="#eee"/>
+        <line x1="24" y1="44" x2="16" y2="40" stroke="#eee" stroke-width="1.5"/>
+        <line x1="24" y1="46" x2="15" y2="46" stroke="#eee" stroke-width="1.5"/>
+        <line x1="36" y1="44" x2="44" y2="40" stroke="#eee" stroke-width="1.5"/>
+        <line x1="36" y1="46" x2="45" y2="46" stroke="#eee" stroke-width="1.5"/>
+        <rect x="6" y="33" width="10" height="20" rx="3" fill="#1a1a2e"/>
+        <rect x="44" y="33" width="10" height="20" rx="3" fill="#1a1a2e"/>
+        <rect x="16" y="60" width="12" height="22" rx="3" fill="#1a1a2e"/>
+        <rect x="32" y="60" width="12" height="22" rx="3" fill="#1a1a2e"/>
+        <rect x="14" y="79" width="14" height="8" rx="3" fill="#111"/>
+        <rect x="32" y="79" width="14" height="8" rx="3" fill="#111"/>
+        <circle cx="30" cy="8" r="4" fill="#222"/>
+      </svg>
+      <div class="mini-label">Venom</div>
+    </div>
+    <div class="mini-lego">
+      <svg width="60" height="90" viewBox="0 0 60 90" aria-label="LEGO Electro">
+        <rect x="18" y="8" width="24" height="22" rx="4" fill="#F5E0C0"/>
+        <!-- lightning mask -->
+        <polygon points="18,10 30,8 42,10 36,20 42,28 30,22 18,28 24,20" fill="#FFD700" opacity="0.8"/>
+        <rect x="16" y="32" width="28" height="28" rx="3" fill="#1a7a1a"/>
+        <!-- lightning bolts on suit -->
+        <polygon points="28,34 32,34 29,44 33,44 26,58 30,46 26,46" fill="#FFD700"/>
+        <rect x="6" y="33" width="10" height="20" rx="3" fill="#F5E0C0"/>
+        <rect x="44" y="33" width="10" height="20" rx="3" fill="#F5E0C0"/>
+        <!-- electric arcs -->
+        <path d="M4 36 Q0 40 4 44" stroke="#FFD700" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+        <path d="M56 36 Q60 40 56 44" stroke="#FFD700" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+        <rect x="16" y="60" width="12" height="22" rx="3" fill="#1a7a1a"/>
+        <rect x="32" y="60" width="12" height="22" rx="3" fill="#1a7a1a"/>
+        <rect x="14" y="79" width="14" height="8" rx="3" fill="#222"/>
+        <rect x="32" y="79" width="14" height="8" rx="3" fill="#222"/>
+        <circle cx="30" cy="8" r="4" fill="#ccc"/>
+      </svg>
+      <div class="mini-label">Electro</div>
+    </div>
+    <div class="mini-lego">
+      <svg width="60" height="90" viewBox="0 0 60 90" aria-label="LEGO Kraven">
+        <rect x="18" y="8" width="24" height="22" rx="4" fill="#8B6040"/>
+        <!-- beard / hunter look -->
+        <rect x="18" y="22" width="24" height="10" rx="2" fill="#5C3D1A"/>
+        <ellipse cx="24" cy="14" rx="3" ry="4" fill="#222"/>
+        <ellipse cx="36" cy="14" rx="3" ry="4" fill="#222"/>
+        <!-- leopard vest -->
+        <rect x="16" y="32" width="28" height="28" rx="3" fill="#8B6914"/>
+        <circle cx="22" cy="38" r="3" fill="#5C4010"/>
+        <circle cx="30" cy="42" r="3" fill="#5C4010"/>
+        <circle cx="38" cy="38" r="3" fill="#5C4010"/>
+        <circle cx="25" cy="50" r="3" fill="#5C4010"/>
+        <circle cx="35" cy="52" r="3" fill="#5C4010"/>
+        <rect x="6" y="33" width="10" height="20" rx="3" fill="#8B6040"/>
+        <rect x="44" y="33" width="10" height="20" rx="3" fill="#8B6040"/>
+        <!-- spear -->
+        <line x1="54" y1="10" x2="54" y2="70" stroke="#8B5E3C" stroke-width="3"/>
+        <polygon points="50,10 54,2 58,10" fill="#AAA"/>
+        <rect x="16" y="60" width="12" height="22" rx="3" fill="#556B2F"/>
+        <rect x="32" y="60" width="12" height="22" rx="3" fill="#556B2F"/>
+        <rect x="14" y="79" width="14" height="8" rx="3" fill="#333"/>
+        <rect x="32" y="79" width="14" height="8" rx="3" fill="#333"/>
+        <circle cx="30" cy="8" r="4" fill="#7a5530"/>
+      </svg>
+      <div class="mini-label">Kraven</div>
+    </div>
+  </div>
+
+  <div class="site-footer" style="margin-top:0;">
+    <div class="footer-logo">🕷 SPIDEY LEGO</div>
+    <div class="footer-text">© Marvel Comics · All characters property of Marvel Entertainment</div>
+  </div>
+</div>
+
+<!-- ====== PAGE 5: MULTIVERSE ====== -->
+<div id="page-multiverse" class="page">
+  <div class="lego-pattern"></div>
+  <div class="multi-header">
+    <div class="section-label" style="justify-content:center;">Across the Spider-Verse</div>
+    <div class="multi-title">MULTIVERSE</div>
+    <div class="multi-desc">Every universe has its own Spider-Person. Every one of them carries the same responsibility — different powers, same heart.</div>
+  </div>
+  <div class="verse-grid">
+    <div class="verse-card">
+      <div class="verse-tag">Earth-616 · Prime Universe</div>
+      <div class="verse-name">Peter Parker</div>
+      <div class="verse-hero">The Original Amazing Spider-Man</div>
+      <div class="verse-desc">Queens kid. Photographer. Genius. The template for every Spider-Person who came after. Bitten 1962, still swinging today.</div>
+      <div class="verse-badge">🕷️ Red & Blue · Web-shooters · Spider-Sense</div>
+    </div>
+    <div class="verse-card">
+      <div class="verse-tag">Earth-1610 · Ultimate Universe</div>
+      <div class="verse-name">Miles Morales</div>
+      <div class="verse-hero">The Ultimate Spider-Man</div>
+      <div class="verse-desc">Brooklyn teenager with an extra trick up his sleeve — bio-electric venom blasts and invisibility. Carries Peter Parker's legacy with grace.</div>
+      <div class="verse-badge">⚡ Black & Red · Venom Strike · Camouflage</div>
+    </div>
+    <div class="verse-card">
+      <div class="verse-tag">Earth-65 · Spider-Gwen Universe</div>
+      <div class="verse-name">Gwen Stacy</div>
+      <div class="verse-hero">Ghost-Spider</div>
+      <div class="verse-desc">In this universe Gwen got the bite, not Peter. Drummer, hero, interdimensional traveller. Pink-and-white suit. Absolutely iconic.</div>
+      <div class="verse-badge">🩷 White & Pink · Organic Webs · Drum sticks</div>
+    </div>
+    <div class="verse-card">
+      <div class="verse-tag">Earth-928 · 2099 Universe</div>
+      <div class="verse-name">Miguel O'Hara</div>
+      <div class="verse-hero">Spider-Man 2099</div>
+      <div class="verse-desc">Mexican-Irish geneticist in a dystopian future. Actual talons. Organic webbing produced by his own body. No-nonsense, all-action.</div>
+      <div class="verse-badge">🔵 Blue & Red · Organic Talons · Future Tech</div>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div class="footer-logo">🕷 SPIDEY LEGO</div>
+    <div class="footer-text">© Marvel Comics · Across the Spider-Verse</div>
+  </div>
+</div>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ===================== CURSOR =====================
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px';
+  cursor.style.top=e.clientY+'px';
+});
+document.querySelectorAll('button,a,.power-card,.verse-card,.v-card,.comic-cell,.mini-lego').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('big'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('big'));
+});
+
+// ===================== PAGE NAV =====================
+function showPage(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ===================== FLOATING STUDS =====================
+function spawnStuds(){
+  const c=document.getElementById('studs-container');
+  if(!c)return;
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div');
+    s.className='stud';
+    const sz=Math.random()*30+10;
+    s.style.cssText=`
+      width:${sz}px;height:${sz}px;
+      left:${Math.random()*100}%;
+      bottom:-${sz}px;
+      animation-duration:${Math.random()*8+6}s;
+      animation-delay:${Math.random()*6}s;
+    `;
+    c.appendChild(s);
+  }
+}
+spawnStuds();
+
+// ===================== THREE.JS LEGO SPIDER-MAN =====================
+(function(){
+  const canvas=document.getElementById('three-canvas');
+  if(!canvas)return;
+  const wrap=document.getElementById('canvas-wrap');
+  const W=wrap.clientWidth||600;
+  const H=wrap.clientHeight||window.innerHeight;
+
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setSize(W,H);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(45,W/H,0.1,100);
+  camera.position.set(0,1.5,7);
+  camera.lookAt(0,1,0);
+
+  // Lights
+  const ambient=new THREE.AmbientLight(0xffffff,0.4);
+  scene.add(ambient);
+  const dirLight=new THREE.DirectionalLight(0xffffff,1.2);
+  dirLight.position.set(5,10,5);
+  dirLight.castShadow=true;
+  scene.add(dirLight);
+  const redLight=new THREE.PointLight(0xCC1F1F,1.5,12);
+  redLight.position.set(-3,3,3);
+  scene.add(redLight);
+  const blueLight=new THREE.PointLight(0x1A3A8F,1.2,12);
+  blueLight.position.set(3,2,-2);
+  scene.add(blueLight);
+
+  // Materials
+  const redMat=new THREE.MeshStandardMaterial({color:0xCC1F1F,roughness:0.3,metalness:0.1});
+  const blueMat=new THREE.MeshStandardMaterial({color:0x1A3A8F,roughness:0.3,metalness:0.1});
+  const whiteMat=new THREE.MeshStandardMaterial({color:0xDDDDDD,roughness:0.5});
+  const blackMat=new THREE.MeshStandardMaterial({color:0x111111,roughness:0.6});
+  const yellowMat=new THREE.MeshStandardMaterial({color:0xFFD700,roughness:0.2,metalness:0.3});
+
+  function box(w,h,d,mat,x,y,z){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    m.position.set(x,y,z);
+    m.castShadow=true;
+    return m;
+  }
+  function cyl(r,h,mat,x,y,z){
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),mat);
+    m.position.set(x,y,z);
+    m.castShadow=true;
+    return m;
+  }
+  function sph(r,mat,x,y,z){
+    const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,16),mat);
+    m.position.set(x,y,z);
+    m.castShadow=true;
+    return m;
+  }
+
+  // Build LEGO figure group
+  const figure=new THREE.Group();
+  scene.add(figure);
+
+  // HEAD
+  const head=new THREE.Group();
+  head.position.set(0,3.6,0);
+  const headMesh=box(0.9,0.85,0.8,redMat,0,0,0);
+  head.add(headMesh);
+  // stud on head
+  const stud=cyl(0.15,0.15,redMat,0,0.5,0);
+  head.add(stud);
+  // eyes (white lenses)
+  const eyeL=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.18,0.05),whiteMat);
+  eyeL.position.set(-0.2,0.05,0.41);
+  eyeL.rotation.z=0.2;
+  head.add(eyeL);
+  const eyeR=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.18,0.05),whiteMat);
+  eyeR.position.set(0.2,0.05,0.41);
+  eyeR.rotation.z=-0.2;
+  head.add(eyeR);
+  figure.add(head);
+
+  // NECK connector
+  const neck=cyl(0.22,0.2,redMat,0,3.1,0);
+  figure.add(neck);
+
+  // TORSO
+  const torso=new THREE.Group();
+  torso.position.set(0,2.4,0);
+  const torsoMesh=box(1.1,1.0,0.8,blueMat,0,0,0);
+  torso.add(torsoMesh);
+  // spider symbol on chest
+  const spiderBody=new THREE.Mesh(new THREE.SphereGeometry(0.12,8,8),blackMat);
+  spiderBody.position.set(0,0.1,0.42);
+  torso.add(spiderBody);
+  figure.add(torso);
+
+  // HIPS
+  const hips=box(1.0,0.3,0.75,blueMat,0,1.85,0);
+  figure.add(hips);
+
+  // LEGS
+  const legL=new THREE.Group();
+  legL.position.set(-0.28,1.2,0);
+  legL.add(box(0.44,1.1,0.65,blueMat,0,0,0));
+  figure.add(legL);
+
+  const legR=new THREE.Group();
+  legR.position.set(0.28,1.2,0);
+  legR.add(box(0.44,1.1,0.65,blueMat,0,0,0));
+  figure.add(legR);
+
+  // FEET
+  const footL=box(0.46,0.22,0.8,blackMat,-0.28,0.6,0.06);
+  figure.add(footL);
+  const footR=box(0.46,0.22,0.8,blackMat,0.28,0.6,0.06);
+  figure.add(footR);
+
+  // ARMS
+  const armL=new THREE.Group();
+  armL.position.set(-0.77,2.6,0);
+  armL.add(box(0.38,0.9,0.55,redMat,0,0,0));
+  figure.add(armL);
+
+  const armR=new THREE.Group();
+  armR.position.set(0.77,2.6,0);
+  armR.add(box(0.38,0.9,0.55,redMat,0,0,0));
+  figure.add(armR);
+
+  // HANDS
+  const handL=new THREE.Group();
+  handL.position.set(-0.77,2.1,0);
+  handL.add(box(0.32,0.32,0.32,redMat,0,0,0));
+  figure.add(handL);
+
+  const handR=new THREE.Group();
+  handR.position.set(0.77,2.1,0);
+  handR.add(box(0.32,0.32,0.32,redMat,0,0,0));
+  figure.add(handR);
+
+  // WEB LINE from right hand
+  const webGeo=new THREE.CylinderGeometry(0.02,0.01,4,6);
+  const webMat=new THREE.MeshStandardMaterial({color:0xFFFFFF,roughness:0.8,transparent:true,opacity:0.7});
+  const web=new THREE.Mesh(webGeo,webMat);
+  web.position.set(0.77,4.3,0);
+  web.rotation.z=-0.5;
+  scene.add(web);
+
+  // BASE PLATE (LEGO brick base)
+  const baseMat=new THREE.MeshStandardMaterial({color:0x555555,roughness:0.8});
+  const base=box(3,0.3,3,baseMat,0,0.15,0);
+  scene.add(base);
+  // studs on base
+  for(let x=-1;x<=1;x++){
+    for(let z=-1;z<=1;z++){
+      const s2=cyl(0.22,0.16,new THREE.MeshStandardMaterial({color:0x666666,roughness:0.7}),x,0.46,z);
+      scene.add(s2);
+    }
+  }
+
+  // FLOATING MINI SPIDERS around figure
+  const spiders=[];
+  for(let i=0;i<5;i++){
+    const sg=new THREE.Group();
+    const sbody=sph(0.1,redMat,0,0,0);
+    sg.add(sbody);
+    // 4 mini legs each side
+    for(let s=-1;s<=1;s+=2){
+      for(let j=0;j<2;j++){
+        const legMini=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.03,0.03),blackMat);
+        legMini.position.set(s*0.15,j*0.06-0.03,0);
+        legMini.rotation.z=s*(0.4+j*0.2);
+        sg.add(legMini);
+      }
+    }
+    const angle=((i/5)*Math.PI*2);
+    const radius=2.5+Math.random()*1;
+    sg.position.set(
+      Math.cos(angle)*radius,
+      2.5+Math.sin(i)*1.5,
+      Math.sin(angle)*radius*0.4
+    );
+    sg.userData={angle,radius,speed:0.3+Math.random()*0.4,offset:Math.random()*Math.PI*2,baseY:2.5+Math.sin(i)*1.5};
+    scene.add(sg);
+    spiders.push(sg);
+  }
+
+  // Mouse interaction
+  let mouseX=0,mouseY=0;
+  document.addEventListener('mousemove',e=>{
+    mouseX=(e.clientX/window.innerWidth-0.5)*2;
+    mouseY=(e.clientY/window.innerHeight-0.5)*2;
+  });
+
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t+=0.016;
+
+    // Figure bobbing and rotation
+    figure.rotation.y=mouseX*0.4+Math.sin(t*0.5)*0.1;
+    figure.position.y=Math.sin(t*0.8)*0.08;
+
+    // Arm swing
+    armL.rotation.z=Math.sin(t)*0.3+0.15;
+    armR.rotation.z=-Math.sin(t)*0.3-0.15;
+    handL.rotation.z=Math.sin(t)*0.2;
+    handR.rotation.z=-Math.sin(t)*0.2;
+
+    // Leg swing slight
+    legL.rotation.x=Math.sin(t)*0.15;
+    legR.rotation.x=-Math.sin(t)*0.15;
+
+    // Head tilt
+    head.rotation.y=mouseX*0.3;
+    head.rotation.x=mouseY*0.15;
+
+    // Web pulse
+    web.scale.y=1+Math.sin(t*2)*0.05;
+    webMat.opacity=0.5+Math.sin(t*2)*0.2;
+
+    // Red/blue light pulse
+    redLight.intensity=1.5+Math.sin(t*1.3)*0.5;
+    blueLight.intensity=1.2+Math.cos(t*1.1)*0.4;
+
+    // Orbiting mini spiders
+    spiders.forEach(sg=>{
+      sg.userData.angle+=sg.userData.speed*0.016;
+      const a=sg.userData.angle;
+      const r=sg.userData.radius;
+      sg.position.x=Math.cos(a)*r;
+      sg.position.z=Math.sin(a)*r*0.4;
+      sg.position.y=sg.userData.baseY+Math.sin(t+sg.userData.offset)*0.5;
+      sg.rotation.y=a;
+      sg.scale.setScalar(0.8+Math.sin(t*2+sg.userData.offset)*0.2);
+    });
+
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  // Resize
+  window.addEventListener('resize',()=>{
+    const w=wrap.clientWidth;
+    const h=wrap.clientHeight||window.innerHeight;
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h);
+  });
+})();
+</script>
+</body>
+</html>
