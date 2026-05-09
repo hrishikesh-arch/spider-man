@@ -2,6 +2,8 @@
 
 Single-file 3D fan site. No build step. Open in browser.
 
+**[🚀 View Live Demo on Netlify](https://extraordinary-babka-3dc24f.netlify.app)**
+
 ## Stack
 
 - **Three.js r128** — 3D LEGO figure + lighting
