@@ -2,7 +2,7 @@
 
 Single-file 3D fan site. No build step. Open in browser.
 
-**[🚀 View Live Demo on Netlify](https://extraordinary-babka-3dc24f.netlify.app)**
+**[🚀 View Live Demo on Netlify](https://spider-man-lego.netlify.app/)**
 
 ## Stack
 
